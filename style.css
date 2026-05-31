@@ -1,0 +1,364 @@
+/* ─────────────────────────────────────────
+   TOKENS
+───────────────────────────────────────── */
+:root {
+  --green-900: #14532d;
+  --green-800: #166534;
+  --green-700: #15803d;
+  --green-600: #16a34a;
+  --green-500: #22c55e;
+  --green-100: #dcfce7;
+  --green-50:  #f0fdf4;
+  --blue-700:  #0369a1;
+  --blue-600:  #0284c7;
+  --blue-500:  #0ea5e9;
+  --blue-50:   #f0f9ff;
+  --white:     #ffffff;
+  --gray-50:   #f9fafb;
+  --gray-100:  #f3f4f6;
+  --gray-200:  #e5e7eb;
+  --gray-400:  #9ca3af;
+  --gray-600:  #4b5563;
+  --gray-800:  #1f2937;
+  --gray-900:  #111827;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 20px 50px rgba(0,0,0,0.10);
+}
+
+/* ─────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--white);
+  color: var(--gray-800);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ─────────────────────────────────────────
+   DECORATIVE BLOBS
+───────────────────────────────────────── */
+.blob { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.18; pointer-events: none; z-index: 0; }
+.blob-1 { width: 520px; height: 520px; background: var(--green-500); top: -160px; left: -160px; }
+.blob-2 { width: 400px; height: 400px; background: #4ade80; bottom: -100px; right: -100px; }
+
+/* ─────────────────────────────────────────
+   WRAPPER
+───────────────────────────────────────── */
+.wrapper {
+  position: relative; z-index: 1;
+  max-width: 680px; margin: 0 auto;
+  padding: 48px 24px 64px;
+  display: flex; flex-direction: column; gap: 40px;
+}
+
+/* ─────────────────────────────────────────
+   HEADER
+───────────────────────────────────────── */
+.site-header { display: flex; align-items: flex-start; gap: 24px; animation: fadeUp 0.7s ease both; }
+
+.logo-ring {
+  flex-shrink: 0; width: 140px; height: 140px;
+  border-radius: 50%; background: var(--green-50);
+  box-shadow: 0 0 0 6px var(--green-100);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-ring .logo-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.logo-ring svg { width: 100%; height: 100%; }
+
+.header-text { flex: 1; }
+.school-sub { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-700); margin-bottom: 6px; }
+.school-name { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 900; line-height: 1.1; color: var(--gray-900); margin-bottom: 8px; }
+.school-meta { font-size: 0.82rem; color: var(--gray-400); margin-bottom: 14px; }
+.motto-strip { display: inline-block; background: var(--green-50); border-left: 3px solid var(--green-600); padding: 6px 14px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.motto-strip span { font-size: 0.78rem; font-style: italic; color: var(--green-800); font-weight: 500; }
+
+/* ─────────────────────────────────────────
+   LEAF DIVIDER
+───────────────────────────────────────── */
+.leaf-divider { height: 20px; opacity: 0.7; }
+.leaf-divider svg { width: 100%; height: 100%; }
+
+/* ─────────────────────────────────────────
+   SEARCH SECTION
+───────────────────────────────────────── */
+.search-section { animation: fadeUp 0.7s 0.15s ease both; }
+
+.search-label {
+  font-size: 0.9rem; color: var(--gray-600);
+  margin-bottom: 20px; text-align: center;
+}
+.search-label strong { color: var(--gray-800); }
+
+/* ── Search Group (NISN + NIS) ── */
+.search-group { display: flex; flex-direction: column; gap: 0; }
+
+.search-input-wrap { display: flex; flex-direction: column; gap: 8px; }
+
+.search-input-label { display: flex; align-items: center; gap: 8px; padding: 0 4px; }
+
+.label-badge {
+  display: inline-block; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.1em; padding: 3px 10px; border-radius: 20px; flex-shrink: 0;
+}
+.nisn-badge { background: var(--green-700); color: white; }
+.nis-badge  { background: var(--blue-700);  color: white; }
+
+.label-desc { font-size: 0.78rem; color: var(--gray-400); }
+
+/* ── Search Card (shared) ── */
+.search-card {
+  display: flex; align-items: center;
+  background: var(--white);
+  border: 2px solid var(--gray-200);
+  border-radius: var(--radius-xl);
+  padding: 6px 6px 6px 18px;
+  box-shadow: var(--shadow-md);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* NISN card focus */
+#cardNisn:focus-within {
+  border-color: var(--green-500);
+  box-shadow: 0 0 0 4px rgba(34,197,94,0.15), var(--shadow-md);
+}
+/* NIS card focus */
+#cardNis:focus-within {
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 4px rgba(14,165,233,0.15), var(--shadow-md);
+}
+
+.search-icon-wrap { flex-shrink: 0; width: 22px; height: 22px; color: var(--gray-400); margin-right: 10px; }
+.search-icon-wrap svg { width: 100%; height: 100%; }
+
+/* ── Input fields (shared) ── */
+.search-card input {
+  flex: 1; min-width: 0;
+  border: none; outline: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: max(16px, 1.05rem);
+  color: var(--gray-900);
+  background: transparent;
+  letter-spacing: 0.04em;
+}
+.search-card input::placeholder { color: var(--gray-400); }
+
+/* ── Buttons (shared base) ── */
+.search-card button {
+  flex-shrink: 0;
+  display: flex; align-items: center; gap: 8px;
+  min-height: 44px;
+  border: none; border-radius: 34px;
+  padding: 12px 22px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.92rem; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  color: var(--white);
+}
+.search-card button:active { transform: scale(0.97); }
+.search-card button svg { width: 16px; height: 16px; }
+
+/* NISN button — hijau */
+#searchBtnNisn {
+  background: linear-gradient(135deg, var(--green-700), var(--green-600));
+  box-shadow: 0 4px 14px rgba(22,163,74,0.3);
+}
+#searchBtnNisn:hover {
+  background: linear-gradient(135deg, var(--green-800), var(--green-700));
+  box-shadow: 0 6px 20px rgba(22,163,74,0.4);
+}
+
+/* NIS button — biru */
+#searchBtnNis {
+  background: linear-gradient(135deg, var(--blue-700), var(--blue-600));
+  box-shadow: 0 4px 14px rgba(3,105,161,0.3);
+}
+#searchBtnNis:hover {
+  background: linear-gradient(135deg, #075985, var(--blue-700));
+  box-shadow: 0 6px 20px rgba(3,105,161,0.4);
+}
+
+/* ── OR Divider ── */
+.search-or { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
+.search-or::before, .search-or::after { content: ''; flex: 1; height: 1px; background: var(--gray-200); }
+.search-or span { font-size: 0.78rem; font-weight: 600; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.1em; flex-shrink: 0; }
+
+/* ── Hint ── */
+.hint-text { text-align: center; font-size: 0.78rem; color: var(--gray-400); margin-top: 14px; }
+kbd { display: inline-block; background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 4px; padding: 1px 6px; font-size: 0.74rem; font-family: monospace; color: var(--gray-600); }
+
+/* ─────────────────────────────────────────
+   RESULT SECTION
+───────────────────────────────────────── */
+.result-section { animation: fadeUp 0.5s ease both; }
+.hidden { display: none !important; }
+
+/* ── Not Found ── */
+.not-found { background: #fff5f5; border: 1.5px solid #fecaca; border-radius: var(--radius-lg); padding: 36px 28px; text-align: center; }
+.nf-icon { width: 52px; height: 52px; background: #fee2e2; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: #dc2626; }
+.nf-icon svg { width: 26px; height: 26px; }
+.not-found h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #b91c1c; margin-bottom: 8px; }
+.not-found p { font-size: 0.88rem; color: var(--gray-600); }
+
+/* ── Found Card ── */
+.found-card { background: var(--white); border: 1.5px solid var(--green-100); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+.found-header { background: linear-gradient(135deg, var(--green-800), var(--green-600)); padding: 24px 28px; display: flex; align-items: center; gap: 18px; }
+.check-badge { width: 52px; height: 52px; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: white; }
+.check-badge svg { width: 26px; height: 26px; }
+.found-label { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: white; margin-bottom: 2px; }
+.found-year { font-size: 0.78rem; color: rgba(255,255,255,0.75); }
+.found-body { padding: 8px 0; }
+.info-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; border-bottom: 1px solid var(--gray-100); gap: 16px; flex-wrap: wrap; }
+.info-row:last-child { border-bottom: none; }
+.info-key { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-400); flex-shrink: 0; }
+.info-val { font-size: 1rem; font-weight: 600; color: var(--gray-900); text-align: right; word-break: break-word; }
+.status-row { background: var(--green-50); }
+.status-badge { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--green-700), var(--green-500)); color: white; font-size: 0.88rem; font-weight: 700; letter-spacing: 0.08em; padding: 6px 20px; border-radius: 40px; box-shadow: 0 3px 10px rgba(22,163,74,0.3); }
+.status-badge::before { content: ''; display: inline-block; width: 7px; height: 7px; background: white; border-radius: 50%; flex-shrink: 0; }
+.found-footer { background: var(--green-50); border-top: 1px solid var(--green-100); padding: 14px 28px; text-align: center; }
+.found-footer p { font-size: 0.88rem; color: var(--green-800); font-weight: 500; }
+
+/* ─────────────────────────────────────────
+   SITE FOOTER
+───────────────────────────────────────── */
+.site-footer { text-align: center; animation: fadeUp 0.7s 0.25s ease both; }
+.footer-line { height: 1px; background: linear-gradient(90deg, transparent, var(--gray-200), transparent); margin-bottom: 20px; }
+.site-footer p { font-size: 0.78rem; color: var(--gray-400); line-height: 1.8; }
+.footer-sub { font-size: 0.73rem; }
+
+/* ─────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes popIn { 0% { opacity: 0; transform: scale(0.92); } 60% { transform: scale(1.02); } 100% { opacity: 1; transform: scale(1); } }
+.pop-in { animation: popIn 0.45s cubic-bezier(.34,1.56,.64,1) both; }
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+
+/* HP kecil ≤ 360px */
+@media (max-width: 360px) {
+  .wrapper { padding: 28px 14px 48px; gap: 28px; }
+  .site-header { flex-direction: column; align-items: center; text-align: center; }
+  .logo-ring { width: 100px; height: 100px; }
+  .school-name { font-size: 1.45rem; }
+  .school-sub { font-size: 0.68rem; }
+  .school-meta { font-size: 0.74rem; }
+  .motto-strip span { font-size: 0.70rem; }
+  .search-label { font-size: 0.82rem; }
+  .search-card { padding: 5px 5px 5px 12px; }
+  .search-card button span { display: none; }
+  .search-card button { padding: 11px 12px; }
+  .hint-text { font-size: 0.70rem; }
+  .found-header { padding: 18px 16px; gap: 12px; }
+  .check-badge { width: 42px; height: 42px; }
+  .check-badge svg { width: 20px; height: 20px; }
+  .found-label { font-size: 1rem; }
+  .info-row { padding: 13px 16px; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .info-val { text-align: left; }
+  .found-footer { padding: 12px 16px; }
+}
+
+/* HP kecil-sedang 361–480px */
+@media (min-width: 361px) and (max-width: 480px) {
+  .wrapper { padding: 32px 16px 52px; gap: 32px; }
+  .site-header { flex-direction: column; align-items: center; text-align: center; }
+  .logo-ring { width: 120px; height: 120px; }
+  .school-name { font-size: 1.65rem; }
+  .found-header { padding: 20px 20px; }
+  .info-row { padding: 14px 20px; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .info-val { text-align: left; }
+  .found-footer { padding: 12px 20px; }
+  .search-card button span { display: none; }
+  .search-card button { padding: 12px 14px; }
+}
+
+/* HP sedang 481–560px */
+@media (min-width: 481px) and (max-width: 560px) {
+  .wrapper { padding: 36px 20px 56px; }
+  .site-header { flex-direction: column; align-items: center; text-align: center; }
+  .logo-ring { width: 130px; height: 130px; }
+  .info-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .info-val { text-align: left; }
+  .search-card button span { display: none; }
+  .search-card button { padding: 12px 14px; }
+}
+
+/* HP besar 561–767px */
+@media (min-width: 561px) and (max-width: 767px) {
+  .wrapper { max-width: 560px; }
+  .logo-ring { width: 130px; height: 130px; }
+}
+
+/* Tablet portrait 768–1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wrapper { max-width: 640px; padding: 56px 32px 72px; gap: 44px; }
+  .logo-ring { width: 140px; height: 140px; }
+  .school-name { font-size: 2.4rem; }
+  .search-card input { font-size: 1.1rem; }
+  .search-card button { padding: 14px 26px; font-size: 0.95rem; }
+  .found-header { padding: 28px 32px; }
+  .info-row { padding: 18px 32px; }
+  .info-key { font-size: 0.86rem; }
+  .info-val { font-size: 1.05rem; }
+  .found-footer { padding: 16px 32px; }
+}
+
+/* Laptop kecil 1024–1279px */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .wrapper { max-width: 700px; padding: 64px 0 80px; }
+  .logo-ring { width: 150px; height: 150px; }
+  .school-name { font-size: 2.5rem; }
+}
+
+/* Desktop ≥ 1280px */
+@media (min-width: 1280px) {
+  .wrapper { max-width: 720px; padding: 72px 0 96px; gap: 48px; }
+  .logo-ring { width: 160px; height: 160px; }
+  .school-name { font-size: 2.7rem; }
+  .search-card input { font-size: 1.1rem; }
+  .search-card button { padding: 14px 28px; font-size: 1rem; }
+  .info-key { font-size: 0.85rem; }
+  .info-val { font-size: 1.05rem; }
+  .found-label { font-size: 1.2rem; }
+  .found-card { transition: box-shadow 0.25s, transform 0.25s; }
+  .found-card:hover { transform: translateY(-3px); box-shadow: 0 28px 60px rgba(0,0,0,0.12); }
+}
+
+/* Ultra-wide ≥ 1600px */
+@media (min-width: 1600px) {
+  .wrapper { max-width: 760px; }
+  .logo-ring { width: 170px; height: 170px; }
+  .blob-1 { width: 700px; height: 700px; }
+  .blob-2 { width: 560px; height: 560px; }
+}
+
+/* Touch: matikan hover sticky */
+@media (hover: none) and (pointer: coarse) {
+  .search-card button:hover { filter: none; }
+  .found-card:hover { transform: none; box-shadow: var(--shadow-lg); }
+}
+
+/* Landscape HP pendek */
+@media (max-height: 500px) and (orientation: landscape) {
+  .wrapper { padding-top: 20px; padding-bottom: 32px; gap: 20px; }
+  .logo-ring { width: 80px; height: 80px; }
+  .school-name { font-size: 1.5rem; }
+  .blob { display: none; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
